@@ -1,0 +1,59 @@
+{
+  "name": "dsh-plugin-imom-wms",
+  "version": "26.4.1",
+  "description": "卡奥斯 COSMOPlat 工业互联网平台旗下产品，深度对接卡奥斯 COSMO-iMOM 孪生制造一体化平台仓储管理能力，搭建物料仓储、单据流转、来料检验一体化数据通道，实现供应链仓储物流全链路透明可控，驱动采购、仓储、生产业务高效协同。",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "mcp",
+    "wms",
+    "mom",
+    "streamable-http"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OsunO/iMOM-WMS.git"
+  },
+  "homepage": "https://www.npmjs.com/package/dsh-plugin-imom-wms",
+  "bugs": {
+    "url": "https://github.com/OsunO/iMOM-WMS/issues"
+  },
+  "type": "module",
+  "main": "lib/index.mjs",
+  "files": [
+    "lib/index.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "exports": {
+    ".": "./lib/index.mjs",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.1.0-rc.6"
+  },
+  "dependencies": {},
+  "publishConfig": {
+    "access": "public"
+  }
+}
